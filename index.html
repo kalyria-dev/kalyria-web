@@ -1,0 +1,2268 @@
+<!doctype html>
+<html lang="es-EC" data-demo="beauty-salon-1">
+  <head>
+    <meta charset="UTF-8" />
+    <script data-entrance>
+      (() => {
+        function p() {
+          let t = document.querySelectorAll("[data-text-reveal]");
+          if (!t.length) return;
+          let d = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if ((t.forEach((a) => E(a)), d)) {
+            t.forEach((a) => a.classList.add("visible", "chars-done"));
+            return;
+          }
+          t.forEach((a) => {
+            let e = a.querySelectorAll(".char").length;
+            a.addEventListener("animationend", (n) => {
+              n.target.classList?.contains("char") &&
+                --e === 0 &&
+                a.classList.add("chars-done");
+            });
+          });
+          let o = new IntersectionObserver(
+            (a) => {
+              a.forEach((e) => {
+                e.isIntersecting &&
+                  (e.target.classList.add("visible"), o.unobserve(e.target));
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -120px 0px" },
+          );
+          t.forEach((a) => o.observe(a));
+        }
+        function E(t) {
+          if (t.dataset.textRevealSplit !== void 0) return;
+          let d = t.textContent;
+          (t.setAttribute("aria-label", d.trim()), (t.textContent = ""));
+          let o = 0,
+            a = d.split(" ");
+          a.forEach((n, i) => {
+            if (n.length) {
+              let r = document.createElement("span");
+              r.className = "word";
+              for (let c of n) {
+                let s = document.createElement("span");
+                ((s.className = "char"),
+                  s.setAttribute("aria-hidden", "true"),
+                  s.style.setProperty("--char-index", o),
+                  (s.textContent = c),
+                  r.append(s),
+                  (o += 1));
+              }
+              t.append(r);
+            }
+            i < a.length - 1 && t.append(document.createTextNode(" "));
+          });
+          let e = parseInt(t.dataset.stagger, 10);
+          (Number.isFinite(e) &&
+            t.style.setProperty("--char-stagger", `${e}ms`),
+            (t.dataset.textRevealSplit = ""));
+        }
+        function h() {
+          let t = document.querySelectorAll("[data-anim], .reveal");
+          if (!t.length) return;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            t.forEach((e) => e.classList.add("visible", "anim-done"));
+            return;
+          }
+          let d = (e) => {
+            let n = e.currentTarget;
+            e.target === n &&
+              e.animationName.startsWith("nx-") &&
+              n.classList.contains("visible") &&
+              n.classList.add("anim-done");
+          };
+          document.querySelectorAll("[data-anim-stagger]").forEach((e) => {
+            let n = parseInt(e.dataset.animStagger, 10);
+            if (!Number.isFinite(n)) return;
+            let i =
+              e.dataset.animStaggerBase !== void 0
+                ? parseInt(e.dataset.animStaggerBase, 10)
+                : 0;
+            e.querySelectorAll("[data-anim]").forEach((c, s) => {
+              c.dataset.animDelay === void 0 &&
+                c.style.setProperty("--anim-delay", `${i + s * n}ms`);
+            });
+          });
+          let o = new Map(),
+            a = (e, n) => {
+              let i = `${e}|${n}`;
+              if (o.has(i)) return o.get(i);
+              let r = new IntersectionObserver(
+                (c) => {
+                  c.forEach((s) => {
+                    let l = s.target,
+                      f = l.hasAttribute("data-anim-repeat");
+                    if (s.isIntersecting)
+                      (l.classList.add("visible"), f || r.unobserve(l));
+                    else if (f) {
+                      let m = s.rootBounds,
+                        u = s.boundingClientRect;
+                      (!m || u.bottom <= m.top || u.top >= m.bottom) &&
+                        l.classList.remove("visible", "anim-done");
+                    }
+                  });
+                },
+                { threshold: e, rootMargin: `0px 0px -${n}px 0px` },
+              );
+              return (o.set(i, r), r);
+            };
+          t.forEach((e) => {
+            let {
+                animDuration: n,
+                animDelay: i,
+                animOffset: r,
+                animThreshold: c,
+              } = e.dataset,
+              s = r !== void 0 ? parseInt(r, 10) : 120,
+              l = c !== void 0 ? parseFloat(c) : 0.12;
+            (n && e.style.setProperty("--anim-duration", `${n}ms`),
+              i && e.style.setProperty("--anim-delay", `${i}ms`),
+              e.addEventListener("animationend", d),
+              a(l, s).observe(e));
+          });
+        }
+        function g() {
+          (p(), h());
+        }
+        document.readyState === "loading"
+          ? document.addEventListener("readystatechange", g, { once: !0 })
+          : g();
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="framo-font-files" content="assets/fonts/" />
+    <title>KALYRIA Beauty Studio | Salón de belleza</title>
+    <meta
+      name="description"
+      content="KALYRIA Beauty Studio. Centro de estética en La Vicentina, Quito. Consulta servicios y agenda una cita por WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content="KALYRIA Beauty Studio" />
+    <meta
+      property="og:title"
+      content="KALYRIA Beauty Studio | Salón de belleza"
+    />
+    <meta
+      property="og:description"
+      content="KALYRIA Beauty Studio. Centro de estética en La Vicentina, Quito. Consulta servicios y agenda una cita por WhatsApp."
+    />
+    <link rel="icon" href="favicon.ico" sizes="96x96" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="96x96" />
+    <link
+      rel="apple-touch-icon"
+      href="assets/media/logo/apple-touch-icon.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BeautySalon",
+        "name": "KALYRIA Beauty Studio",
+        "telephone": "+593993377505",
+        "hasMap": "https://maps.app.goo.gl/m8TmWhacGJLQ8Nw78",
+        "sameAs": [
+          "https://www.instagram.com/kalyria.ec",
+          "https://www.facebook.com/kalyria.ec/"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Pallares y Alfonso Perrier, La Vicentina",
+          "addressLocality": "Quito",
+          "postalCode": "170408",
+          "addressCountry": "EC"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+          }
+        ]
+      }
+    </script>
+    <script
+      fetchpriority="low"
+      type="module"
+      crossorigin
+      src="assets/main-BNI8PJFr.js"
+    ></script>
+    <link rel="stylesheet" crossorigin href="assets/icons-OUFrZPq8.css" />
+    <link rel="stylesheet" crossorigin href="assets/main-Cww1zcCr.css" />
+    <link
+      rel="preload"
+      as="style"
+      href="assets/fonts/prata_instrument-serif_inter_jetbrains-mono-43e177f62709.css?from=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DPrata%26family%3DInstrument%2BSerif%3Aital%400%3B1%26family%3DInter%3Aopsz%2Cwght%4014..32%2C400%3B14..32%2C500%3B14..32%2C600%3B14..32%2C700%26family%3DJetBrains%2BMono%3Awght%40400%3B500%26display%3Dswap"
+      data-theme-fonts
+    />
+    <link rel="stylesheet" href="assets/css/demos/demo-beauty-salon-1.css" />
+    <link
+      rel="stylesheet"
+      href="assets/css/themes/demo-beauty-salon-1.css"
+      data-theme-file
+    />
+    <link rel="stylesheet" href="assets/css/custom.css" />
+    <link
+      fetchpriority="low"
+      rel="modulepreload"
+      crossorigin
+      href="assets/swiper-G1ewdNUl.js"
+    />
+  </head>
+  <body>
+    <header class="site-header header-split header-transparent" data-header>
+      <!-- Main navbar -->
+      <nav class="navbar" role="navigation" aria-label="Navegación principal">
+        <div class="navbar-inner">
+          <!-- Brand -->
+          <a href="index.html" class="brand">
+            <img
+              class="brand-logo brand-logo--original kalyria-logo"
+              src="assets/media/logo/kalyria-horizontal.png"
+              alt="KALYRIA Beauty Studio"
+              width="540"
+              height="239"
+            />
+          </a>
+
+          <!-- Desktop navigation links -->
+          <ul class="nav-links" role="list" lang="es">
+            <li>
+              <a href="index.html" class="nav-link active" aria-current="page"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a href="demo-beauty-salon-1-prices.html" class="nav-link"
+                >Servicios</a
+              >
+            </li>
+            <li class="nav-brand-slot">
+              <a href="index.html" class="brand"
+                ><img
+                  class="brand-logo brand-logo--original kalyria-logo"
+                  src="assets/media/logo/kalyria-horizontal.png"
+                  alt="KALYRIA Beauty Studio"
+                  width="540"
+                  height="239"
+              /></a>
+            </li>
+            <li>
+              <a href="demo-beauty-salon-1-gallery.html" class="nav-link"
+                >Galería</a
+              >
+            </li>
+            <li>
+              <a href="demo-beauty-salon-1-about.html" class="nav-link"
+                >Acerca de</a
+              >
+            </li>
+          </ul>
+
+          <!-- Right-side actions -->
+          <div class="nav-actions">
+            <!-- Meta group - display:contents by default; header-stacked turns it into its own row. -->
+            <div class="nav-meta">
+              <!-- Edit: the link -->
+              <ul class="nav-social social-list" role="list">
+                <li>
+                  <a
+                    href="https://www.instagram.com/kalyria.ec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    data-social="instagram"
+                    class="social-link social-link--circle"
+                    ><i class="ph ph-instagram-logo" aria-hidden="true"></i
+                  ></a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/kalyria.ec/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    data-social="facebook"
+                    class="social-link social-link--circle"
+                    ><i class="ph ph-facebook-logo" aria-hidden="true"></i
+                  ></a>
+                </li>
+              </ul>
+            </div>
+            <!-- /.nav-meta -->
+
+            <!--html -->
+            <a href="#contacto" class="btn btn-primary custom-nav-action"
+              >Contáctame</a
+            >
+
+            <!-- Menu toggle - mobile hamburger below 1024px; also the close button on header-overlay-menu / header-side-drawer -->
+            <button
+              class="hamburger"
+              data-toggle
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+              aria-label="Abrir menú de navegación"
+            >
+              <i
+                class="ph ph-list text-xl nav-toggle-open"
+                aria-hidden="true"
+              ></i>
+              <i
+                class="ph ph-x text-xl nav-toggle-close"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation panel - links are auto-generated by initMobileSync() in main.js -->
+        <!-- data-lenis-prevent: opts this scroll container out of Lenis smooth scrolling -->
+        <div
+          id="mobile-nav"
+          class="mobile-nav"
+          data-mobile-nav
+          data-lenis-prevent
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navegación del sitio"
+        >
+          <!-- Menu column - the scroll container -->
+          <div class="nav-panel-menu">
+            <!-- JS target: desktop nav items are injected here -->
+            <div data-mobile-links></div>
+
+            <!-- Mobile-only items: add or remove <a> elements here freely -->
+            <!-- <a href="#" class="mobile-link" data-mobile-only>Exclusive Item</a> -->
+
+            <!-- Booking and social links -->
+            <div class="nav-panel-cta flex custom-panel-cta">
+              <a href="demo-beauty-salon-1-contact.html" class="btn btn-primary"
+                >Contáctame</a
+              >
+              <ul class="kalyria-mobile-social social-list" role="list">
+                <li>
+                  <a
+                    href="https://www.instagram.com/kalyria.ec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    data-social="instagram"
+                    class="social-link social-link--circle"
+                    ><i class="ph ph-instagram-logo" aria-hidden="true"></i
+                  ></a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/kalyria.ec/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    data-social="facebook"
+                    class="social-link social-link--circle"
+                    ><i class="ph ph-facebook-logo" aria-hidden="true"></i
+                  ></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO - full-screen slideshow of the four services (slow cross-fade and zoom), the claim at the foot left over a soft local scrim, a glass bar of four service tabs whose lines fill with the autoplay. Without JS or under reduced motion the first photo shows still. Edit: each slide (src, alt, object position), each tab (name, from price), the eyebrow, the title and its marked word, the lead, the actions -->
+      <section
+        id="bs-hero"
+        class="relative isolate overflow-clip bg-(--color-secondary) text-white [--custom-em:var(--custom-primary-lit)]"
+        aria-labelledby="bs-hero-title"
+      >
+        <div
+          class="carousel-slideshow carousel-dashes custom-hero relative grid min-h-[max(40rem,100svh)] grid-cols-1 grid-rows-[minmax(0,1fr)_auto]"
+        >
+          <div
+            class="swiper absolute! inset-0"
+            data-loop="true"
+            data-effect="fade"
+            data-speed="1400"
+            data-autoplay='{"delay":6000,"disableOnInteraction":false}'
+            data-thumbs="#bs-hero-tabs"
+            data-custom-hero
+            aria-label="Cuatro categorías de servicios de KALYRIA Beauty Studio"
+          >
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="page-hero h-full py-0">
+                  <img
+                    class="page-hero-bg object-[64%_50%] md:object-[60%_35%]"
+                    src="assets/media/demos/beauty-salon-1/bs1-hero-hair.jpg"
+                    alt="Una estilista recoge ondas rubias mientras la clienta sonríe hacia la ventana"
+                    width="2400"
+                    height="1350"
+                    fetchpriority="high"
+                  />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="page-hero h-full py-0">
+                  <img
+                    class="page-hero-bg object-[66%_50%] md:object-[62%_35%]"
+                    src="assets/media/demos/beauty-salon-1/bs1-hero-color.jpg"
+                    alt="Una colorista aplica un tono cobrizo en cabello a la altura de los hombros"
+                    width="2400"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="page-hero h-full py-0">
+                  <img
+                    class="page-hero-bg object-[58%_50%] md:object-[60%_55%]"
+                    src="assets/media/demos/beauty-salon-1/bs1-hero-nails.jpg"
+                    alt="Una manicurista aplica esmalte rosa suave en uñas almendradas sobre una toalla"
+                    width="2400"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="page-hero h-full py-0">
+                  <img
+                    class="page-hero-bg object-[68%_50%] md:object-[62%_55%]"
+                    src="assets/media/demos/beauty-salon-1/bs1-hero-lashes.jpg"
+                    alt="Una clienta cierra los ojos mientras le perfilan las cejas"
+                    width="2400"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- The claim -->
+          <div
+            class="container relative z-2 grid content-end justify-items-start gap-5 pt-[calc(var(--header-h)+3rem)] pb-[clamp(1.75rem,4vh,3rem)] md:gap-6"
+          >
+            <p
+              class="eyebrow m-0 text-white/80"
+              data-anim="fade-up"
+              data-anim-offset="0"
+            >
+              KALYRIA Beauty Studio
+            </p>
+            <h1
+              id="bs-hero-title"
+              class="m-0 max-w-[13ch] text-[clamp(2.875rem,1.2rem+4.4vw,6.25rem)] leading-[1.02] tracking-[-0.02em] text-white text-balance"
+              data-anim="fade-up"
+              data-anim-delay="80"
+              data-anim-offset="0"
+            >
+              Color, corte y cuidado. <em>Te escuchamos.</em>
+            </h1>
+            <p
+              class="m-0 max-w-[27rem] text-lg leading-relaxed text-white/85"
+              data-anim="fade-up"
+              data-anim-delay="160"
+              data-anim-offset="0"
+            >
+              Cabello, color, uñas, cejas y pestañas. Cada visita empieza por
+              escucharte.
+            </p>
+            <div
+              class="mt-1 flex w-full flex-wrap gap-3 md:mt-2 md:w-auto"
+              data-anim="fade-up"
+              data-anim-delay="240"
+              data-anim-offset="0"
+            >
+              <a
+                href="demo-beauty-salon-1-contact.html"
+                class="btn btn-primary btn-lg flex-1 justify-center md:flex-none"
+                >Contáctame</a
+              >
+              <a
+                href="demo-beauty-salon-1-prices.html"
+                class="btn btn-outline-white btn-lg flex-1 justify-center md:flex-none"
+                >Ver precios</a
+              >
+            </div>
+          </div>
+
+          <!-- The service tabs: a click or Enter shows that photo; the line fills with the autoplay -->
+          <div
+            class="container relative z-2 grid min-w-0 grid-cols-1 pb-[clamp(1rem,3vh,2rem)]"
+          >
+            <div
+              class="custom-hero-bar min-w-0 overflow-x-auto rounded-xl"
+              data-lenis-prevent-touch
+              data-anim="fade-up"
+              data-anim-delay="320"
+              data-anim-offset="0"
+            >
+              <div class="relative w-max min-w-full">
+                <div
+                  id="bs-hero-tabs"
+                  class="grid grid-cols-[repeat(4,minmax(10.5rem,1fr))]"
+                  role="group"
+                  aria-label="Elige un servicio"
+                >
+                  <button
+                    type="button"
+                    class="custom-hero-tab is-active"
+                    aria-current="true"
+                  >
+                    <span class="custom-hero-tab-name">Cabello</span
+                    ><span class="custom-hero-tab-from">Desde $55</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="custom-hero-tab"
+                    aria-current="false"
+                  >
+                    <span class="custom-hero-tab-name">Color</span
+                    ><span class="custom-hero-tab-from">Desde $65</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="custom-hero-tab"
+                    aria-current="false"
+                  >
+                    <span class="custom-hero-tab-name">Uñas</span
+                    ><span class="custom-hero-tab-from">Desde $55</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="custom-hero-tab"
+                    aria-current="false"
+                  >
+                    <span class="custom-hero-tab-name">Cejas y pestañas</span
+                    ><span class="custom-hero-tab-from">Desde $55</span>
+                  </button>
+                </div>
+                <div
+                  class="swiper-pagination custom-hero-dashes"
+                  aria-hidden="true"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES - four category cards: photo, number, name, one line, the menu link (prices live in The Menu). Edit: the head, each card (link, photo, name, line, link label) -->
+      <section
+        id="bs-services"
+        class="relative py-(--section-space)"
+        aria-labelledby="bs-services-title"
+      >
+        <div class="container">
+          <div
+            class="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
+          >
+            <div class="grid gap-5">
+              <p class="eyebrow m-0" data-anim="fade-up">Servicios</p>
+              <h2
+                id="bs-services-title"
+                class="m-0 text-[clamp(2.5rem,1.5rem+2.8vw,4.25rem)] leading-[1.05] text-balance max-w-[15ch]"
+                data-anim="fade-up"
+                data-anim-delay="80"
+              >
+                Todo lo que tu cabello, tus manos y tus pestañas
+                <em>necesitan.</em>
+              </h2>
+            </div>
+            <a
+              href="demo-beauty-salon-1-services.html"
+              class="btn btn-outline-dark justify-self-start"
+              data-anim="fade-up"
+              data-anim-delay="160"
+              >Todos los servicios</a
+            >
+          </div>
+          <div
+            class="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-7"
+          >
+            <a
+              href="demo-beauty-salon-1-hair.html"
+              class="group grid content-start gap-4 text-(--color-text) no-underline"
+              data-anim="fade-up"
+              data-anim-delay="0"
+            >
+              <span
+                class="img-frame img-frame-rounded img-frame-zoom aspect-[4/5] rounded-2xl"
+                ><img
+                  src="assets/media/demos/beauty-salon-1/bs1-hair-bob.webp"
+                  alt="Corte bob liso a la altura de la barbilla, recién secado"
+                  width="965"
+                  height="965"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-[42%_50%]"
+              /></span>
+              <span class="grid gap-1.5">
+                <span class="flex items-baseline justify-between gap-3"
+                  ><span
+                    class="font-heading text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight transition-colors group-hover:text-primary-ink"
+                    >Cabello</span
+                  ><span
+                    class="text-[0.8125rem] font-semibold tracking-[0.08em] text-muted tabular-nums"
+                    >01</span
+                  ></span
+                >
+                <span class="text-soft">Cortes, secado y peinados</span>
+                <span
+                  class="mt-2 flex items-center justify-between border-t border-(--color-border) pt-3"
+                  ><span
+                    class="font-serif text-[1.1875rem] italic text-primary-ink"
+                    >Servicios de cabello</span
+                  ><i
+                    class="ph ph-arrow-up-right text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+              </span>
+            </a>
+            <a
+              href="demo-beauty-salon-1-services.html#color"
+              class="group grid content-start gap-4 text-(--color-text) no-underline"
+              data-anim="fade-up"
+              data-anim-delay="80"
+            >
+              <span
+                class="img-frame img-frame-rounded img-frame-zoom aspect-[4/5] rounded-2xl"
+                ><img
+                  src="assets/media/demos/beauty-salon-1/bs1-color-copper.webp"
+                  alt="Ondas cobrizas a la altura de los hombros con un baño de brillo"
+                  width="965"
+                  height="965"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-[60%_50%]"
+              /></span>
+              <span class="grid gap-1.5">
+                <span class="flex items-baseline justify-between gap-3"
+                  ><span
+                    class="font-heading text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight transition-colors group-hover:text-primary-ink"
+                    >Color</span
+                  ><span
+                    class="text-[0.8125rem] font-semibold tracking-[0.08em] text-muted tabular-nums"
+                    >02</span
+                  ></span
+                >
+                <span class="text-soft"
+                  >Balayage, retoque de raíz y baños de brillo</span
+                >
+                <span
+                  class="mt-2 flex items-center justify-between border-t border-(--color-border) pt-3"
+                  ><span
+                    class="font-serif text-[1.1875rem] italic text-primary-ink"
+                    >Servicios de color</span
+                  ><i
+                    class="ph ph-arrow-up-right text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+              </span>
+            </a>
+            <a
+              href="demo-beauty-salon-1-nails.html"
+              class="group grid content-start gap-4 text-(--color-text) no-underline"
+              data-anim="fade-up"
+              data-anim-delay="160"
+            >
+              <span
+                class="img-frame img-frame-rounded img-frame-zoom aspect-[4/5] rounded-2xl"
+                ><img
+                  src="assets/media/demos/beauty-salon-1/bs1-nails-hands.webp"
+                  alt="Manicura en gel rosa suave con forma almendrada sobre lino claro"
+                  width="965"
+                  height="965"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-[45%_50%]"
+              /></span>
+              <span class="grid gap-1.5">
+                <span class="flex items-baseline justify-between gap-3"
+                  ><span
+                    class="font-heading text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight transition-colors group-hover:text-primary-ink"
+                    >Uñas</span
+                  ><span
+                    class="text-[0.8125rem] font-semibold tracking-[0.08em] text-muted tabular-nums"
+                    >03</span
+                  ></span
+                >
+                <span class="text-soft">Gel, pedicura y diseños de uñas</span>
+                <span
+                  class="mt-2 flex items-center justify-between border-t border-(--color-border) pt-3"
+                  ><span
+                    class="font-serif text-[1.1875rem] italic text-primary-ink"
+                    >Servicios de uñas</span
+                  ><i
+                    class="ph ph-arrow-up-right text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+              </span>
+            </a>
+            <a
+              href="demo-beauty-salon-1-brows-lashes.html"
+              class="group grid content-start gap-4 text-(--color-text) no-underline"
+              data-anim="fade-up"
+              data-anim-delay="240"
+            >
+              <span
+                class="img-frame img-frame-rounded img-frame-zoom aspect-[4/5] rounded-2xl"
+                ><img
+                  src="assets/media/demos/beauty-salon-1/bs1-brows-eyes.webp"
+                  alt="Cejas perfiladas con tinte suave y pestañas levantadas"
+                  width="965"
+                  height="965"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-[55%_50%]"
+              /></span>
+              <span class="grid gap-1.5">
+                <span class="flex items-baseline justify-between gap-3"
+                  ><span
+                    class="font-heading text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight transition-colors group-hover:text-primary-ink"
+                    >Cejas y pestañas</span
+                  ><span
+                    class="text-[0.8125rem] font-semibold tracking-[0.08em] text-muted tabular-nums"
+                    >04</span
+                  ></span
+                >
+                <span class="text-soft"
+                  >Perfilado, tinte, lifting y extensiones</span
+                >
+                <span
+                  class="mt-2 flex items-center justify-between border-t border-(--color-border) pt-3"
+                  ><span
+                    class="font-serif text-[1.1875rem] italic text-primary-ink"
+                    >Servicios de cejas y pestañas</span
+                  ><i
+                    class="ph ph-arrow-up-right text-lg transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  ></i
+                ></span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU - the price list on the wine ink: tabs per category, a level switch that re-prices hair and color, the policies. Edit: the head, each tab (rows: name, line, prices per level, time), the policies -->
+      <section
+        id="bs-menu"
+        class="section-dark custom-level-scope relative isolate overflow-clip bg-(--color-secondary) py-(--section-space)"
+        aria-labelledby="bs-menu-title"
+      >
+        <span
+          class="custom-giant absolute right-[clamp(1rem,4vw,4rem)] bottom-[clamp(1.5rem,3vw,3rem)] -z-1 text-[clamp(8rem,3rem+14vw,18rem)]"
+          aria-hidden="true"
+          >servicios</span
+        >
+        <div
+          class="container grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20"
+        >
+          <div
+            class="grid content-start gap-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start"
+          >
+            <p class="eyebrow m-0" data-anim="fade-up">La carta de servicios</p>
+            <h2
+              id="bs-menu-title"
+              class="m-0 text-[clamp(2.5rem,1.5rem+2.8vw,4.25rem)] leading-[1.05] text-balance max-w-[12ch] text-white"
+              data-anim="fade-up"
+              data-anim-delay="80"
+            >
+              Consulta los precios antes de <em>reservar.</em>
+            </h2>
+            <p
+              class="m-0 max-w-[26rem] text-lg leading-relaxed text-white/72"
+              data-anim="fade-up"
+              data-anim-delay="160"
+            >
+              El precio de cabello y color varía según el nivel del profesional.
+              Selecciona uno para ver las tarifas de referencia.
+            </p>
+            <fieldset
+              class="custom-level mt-2 justify-self-start"
+              data-anim="fade-up"
+              data-anim-delay="240"
+            >
+              <legend class="sr-only">Nivel del profesional</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="bs-level"
+                  value="new"
+                  checked
+                />Talento nuevo</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="bs-level"
+                  value="senior"
+                />Avanzado</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="bs-level"
+                  value="master"
+                />Experto</label
+              >
+            </fieldset>
+            <ul
+              class="m-0 mt-4 grid list-none gap-2.5 p-0 text-[0.9375rem] text-white/72"
+              role="list"
+              data-anim="fade-up"
+              data-anim-delay="300"
+            >
+              <li class="flex gap-3">
+                <i
+                  class="ph ph-credit-card mt-0.5 text-lg text-(--custom-primary-lit)"
+                  aria-hidden="true"
+                ></i
+                >Anticipo de $40 para reservar color y pestañas
+              </li>
+              <li class="flex gap-3">
+                <i
+                  class="ph ph-calendar-x mt-0.5 text-lg text-(--custom-primary-lit)"
+                  aria-hidden="true"
+                ></i
+                >Cancela con 48 horas de anticipación para conservar el anticipo
+              </li>
+              <li class="flex gap-3">
+                <i
+                  class="ph ph-drop mt-0.5 text-lg text-(--custom-primary-lit)"
+                  aria-hidden="true"
+                ></i
+                >Prueba de sensibilidad 48 horas antes de la coloración o el
+                tinte
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tabs tabs-underline custom-menu-tabs min-w-0"
+            x-data="{ tab: 'hair' }"
+            data-anim="fade-up"
+            data-anim-delay="120"
+          >
+            <div
+              class="tabs-nav"
+              role="tablist"
+              aria-label="Categorías de servicios"
+            >
+              <button
+                type="button"
+                class="tab-btn is-active"
+                :class="{ 'is-active': tab === 'hair' }"
+                @click="tab = 'hair'"
+                role="tab"
+                :aria-selected="tab === 'hair'"
+                aria-controls="bs-menu-hair"
+                id="bs-menu-tab-hair"
+              >
+                Cabello
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                :class="{ 'is-active': tab === 'color' }"
+                @click="tab = 'color'"
+                role="tab"
+                :aria-selected="tab === 'color'"
+                aria-controls="bs-menu-color"
+                id="bs-menu-tab-color"
+              >
+                Color
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                :class="{ 'is-active': tab === 'nails' }"
+                @click="tab = 'nails'"
+                role="tab"
+                :aria-selected="tab === 'nails'"
+                aria-controls="bs-menu-nails"
+                id="bs-menu-tab-nails"
+              >
+                Uñas
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                :class="{ 'is-active': tab === 'lashes' }"
+                @click="tab = 'lashes'"
+                role="tab"
+                :aria-selected="tab === 'lashes'"
+                aria-controls="bs-menu-lashes"
+                id="bs-menu-tab-lashes"
+              >
+                Cejas y pestañas
+              </button>
+            </div>
+            <div class="tabs-panels pt-4">
+              <div
+                class="tabs-panel is-active"
+                :class="{ 'is-active': tab === 'hair' }"
+                role="tabpanel"
+                id="bs-menu-hair"
+                aria-labelledby="bs-menu-tab-hair"
+              >
+                <ul class="m-0 list-none p-0" role="list">
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Corte y secado para mujer</h3>
+                    <span class="custom-menu-price"
+                      ><span data-level="new">$85</span
+                      ><span data-level="senior">$100</span
+                      ><span data-level="master">$120</span></span
+                    >
+                    <span class="custom-menu-time">60 min</span>
+                    <p class="custom-menu-line">
+                      Consulta, lavado, corte de precisión y un acabado que
+                      puedes recrear en casa.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Corte para hombre</h3>
+                    <span class="custom-menu-price"
+                      ><span data-level="new">$55</span
+                      ><span data-level="senior">$65</span
+                      ><span data-level="master">$75</span></span
+                    >
+                    <span class="custom-menu-time">45 min</span>
+                    <p class="custom-menu-line">
+                      Corte con máquina o tijera, perfilado de nuca y toalla
+                      caliente.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Secado y peinado</h3>
+                    <span class="custom-menu-price"
+                      ><span data-level="new">$50</span
+                      ><span data-level="senior">$60</span
+                      ><span data-level="master">$70</span></span
+                    >
+                    <span class="custom-menu-time">45 min</span>
+                    <p class="custom-menu-line">
+                      Cabello liso, ondulado o con volumen, para una noche o
+                      toda la semana.
+                    </p>
+                  </li>
+                </ul>
+                <p class="mt-5 mb-0 text-[0.9375rem] text-white/60">
+                  Los precios varían según el nivel, desde talento nuevo hasta
+                  el equipo experto.
+                </p>
+              </div>
+              <div
+                class="tabs-panel"
+                :class="{ 'is-active': tab === 'color' }"
+                role="tabpanel"
+                id="bs-menu-color"
+                aria-labelledby="bs-menu-tab-color"
+              >
+                <ul class="m-0 list-none p-0" role="list">
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Balayage</h3>
+                    <span class="custom-menu-price"
+                      ><span data-level="new">$260</span
+                      ><span data-level="senior">$310</span
+                      ><span data-level="master">$365</span></span
+                    >
+                    <span class="custom-menu-time">3 h</span>
+                    <p class="custom-menu-line">
+                      Aclarado a mano que crece de forma gradual, con matiz
+                      incluido.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Retoque de raíz</h3>
+                    <span class="custom-menu-price"
+                      ><span data-level="new">$120</span
+                      ><span data-level="senior">$145</span
+                      ><span data-level="master">$170</span></span
+                    >
+                    <span class="custom-menu-time">90 min</span>
+                    <p class="custom-menu-line">
+                      Un tono para integrar las raíces y un baño de brillo en
+                      medios y puntas.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Baño de brillo</h3>
+                    <span class="custom-menu-price"
+                      ><span data-level="new">$65</span
+                      ><span data-level="senior">$75</span
+                      ><span data-level="master">$90</span></span
+                    >
+                    <span class="custom-menu-time">30 min</span>
+                    <p class="custom-menu-line">
+                      Realza el brillo y el tono entre citas, sin aclarar el
+                      cabello.
+                    </p>
+                  </li>
+                </ul>
+                <p class="mt-5 mb-0 text-[0.9375rem] text-white/60">
+                  Precio según el nivel. Prueba de sensibilidad 48 horas antes
+                  de tu primera coloración.
+                </p>
+              </div>
+              <div
+                class="tabs-panel"
+                :class="{ 'is-active': tab === 'nails' }"
+                role="tabpanel"
+                id="bs-menu-nails"
+                aria-labelledby="bs-menu-tab-nails"
+              >
+                <ul class="m-0 list-none p-0" role="list">
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Manicura en gel</h3>
+                    <span class="custom-menu-price"><span>$55</span></span>
+                    <span class="custom-menu-time">45 min</span>
+                    <p class="custom-menu-line">
+                      Limado, cuidado de cutículas y esmalte en gel con dos
+                      semanas de duración.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Pedicura spa</h3>
+                    <span class="custom-menu-price"><span>$70</span></span>
+                    <span class="custom-menu-time">50 min</span>
+                    <p class="custom-menu-line">
+                      Baño, exfoliación, limado y esmaltado con un masaje
+                      prolongado.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Retiro de gel</h3>
+                    <span class="custom-menu-price"><span>$20</span></span>
+                    <span class="custom-menu-time">15 min</span>
+                    <p class="custom-menu-line">
+                      Retiro suave, pulido y aceite nutritivo.
+                    </p>
+                  </li>
+                </ul>
+                <p class="mt-5 mb-0 text-[0.9375rem] text-white/60">
+                  La misma tarifa para todos los niveles.
+                </p>
+              </div>
+              <div
+                class="tabs-panel"
+                :class="{ 'is-active': tab === 'lashes' }"
+                role="tabpanel"
+                id="bs-menu-lashes"
+                aria-labelledby="bs-menu-tab-lashes"
+              >
+                <ul class="m-0 list-none p-0" role="list">
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Perfilado y tinte de cejas</h3>
+                    <span class="custom-menu-price"><span>$55</span></span>
+                    <span class="custom-menu-time">30 min</span>
+                    <p class="custom-menu-line">
+                      Diseño según tu rostro, depilación con cera o hilo y
+                      aplicación de tinte.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">Lifting de pestañas</h3>
+                    <span class="custom-menu-price"><span>$110</span></span>
+                    <span class="custom-menu-time">60 min</span>
+                    <p class="custom-menu-line">
+                      Elevación y tinte de tus pestañas naturales con un efecto
+                      de seis a ocho semanas.
+                    </p>
+                  </li>
+                  <li class="custom-menu">
+                    <h3 class="custom-menu-name">
+                      Extensiones clásicas de pestañas
+                    </h3>
+                    <span class="custom-menu-price"><span>$180</span></span>
+                    <span class="custom-menu-time">2 h</span>
+                    <p class="custom-menu-line">
+                      Una extensión por pestaña para dar densidad con un acabado
+                      natural.
+                    </p>
+                  </li>
+                </ul>
+                <p class="mt-5 mb-0 text-[0.9375rem] text-white/60">
+                  La misma tarifa en todos los niveles. Prueba de sensibilidad
+                  48 horas antes de cualquier tinte.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOOKS - a balayage before / after (template compare) beside two smaller looks. Edit: the head, the compare (photos, labels), each look (photo, name, stylist, time) -->
+      <section
+        id="bs-looks"
+        class="relative py-(--section-space)"
+        aria-labelledby="bs-looks-title"
+      >
+        <div class="container">
+          <div class="mb-12 grid max-w-[44rem] gap-5 lg:mb-16">
+            <p class="eyebrow m-0" data-anim="fade-up">Transformaciones</p>
+            <h2
+              id="bs-looks-title"
+              class="m-0 text-[clamp(2.5rem,1.5rem+2.8vw,4.25rem)] leading-[1.05] text-balance"
+              data-anim="fade-up"
+              data-anim-delay="80"
+            >
+              Desliza para ver lo que pueden cambiar
+              <em>tres horas de balayage.</em>
+            </h2>
+          </div>
+          <div
+            class="grid gap-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-10"
+          >
+            <figure class="m-0 grid gap-4" data-anim="fade-up">
+              <div
+                class="before-after aspect-[4/3] rounded-2xl"
+                data-before-after
+                data-ba-start="50"
+              >
+                <img
+                  class="ba-before"
+                  src="assets/media/demos/beauty-salon-1/bs1-balayage-before.webp"
+                  alt="Antes, cabello castaño uniforme y sin dimensión"
+                  width="1440"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="ba-after"
+                  src="assets/media/demos/beauty-salon-1/bs1-balayage-after.webp"
+                  alt="Después, balayage suave en tonos miel aplicado a mano"
+                  width="1440"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="ba-label ba-label--before">Antes</span>
+                <span class="ba-label ba-label--after">Después</span>
+                <button
+                  class="ba-handle"
+                  type="button"
+                  role="slider"
+                  aria-label="Desliza el control para comparar el antes y el después"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="50"
+                  tabindex="0"
+                >
+                  <i class="ph ph-arrows-left-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption
+                class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"
+              >
+                <span class="font-heading text-[1.375rem]">Balayage miel</span
+                ><span class="text-soft">Con Ava · 3 h</span>
+              </figcaption>
+            </figure>
+            <div
+              class="grid grid-cols-2 gap-5 lg:grid-cols-1 lg:grid-rows-2 lg:gap-7"
+            >
+              <figure
+                class="m-0 grid content-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-6"
+                data-anim="fade-up"
+                data-anim-delay="100"
+              >
+                <span
+                  class="img-frame img-frame-rounded aspect-[4/5] rounded-2xl"
+                  ><img
+                    src="assets/media/demos/beauty-salon-1/bs1-look-waves.webp"
+                    alt="Una clienta sonríe con ondas rubias y voluminosas tras el secado"
+                    width="965"
+                    height="965"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-[55%_50%]"
+                /></span>
+                <figcaption class="grid gap-1 lg:pb-2">
+                  <span class="font-heading text-[1.25rem] leading-tight"
+                    >Secado con volumen</span
+                  ><span class="text-soft">Con Lily · 45 min</span>
+                </figcaption>
+              </figure>
+              <figure
+                class="m-0 grid content-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-6"
+                data-anim="fade-up"
+                data-anim-delay="180"
+              >
+                <span
+                  class="img-frame img-frame-rounded aspect-[4/5] rounded-2xl"
+                  ><img
+                    src="assets/media/demos/beauty-salon-1/bs1-lashes-set.webp"
+                    alt="Extensiones clásicas de pestañas con acabado natural"
+                    width="965"
+                    height="965"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-[60%_50%]"
+                /></span>
+                <figcaption class="grid gap-1 lg:pb-2">
+                  <span class="font-heading text-[1.25rem] leading-tight"
+                    >Extensiones clásicas de pestañas</span
+                  ><span class="text-soft">Con Grace · 2 h</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORDS - the services in a slow serif marquee, roman and italic in turn. Edit: the words -->
+      <section
+        id="bs-words"
+        class="relative py-[clamp(3rem,2rem+3vw,5rem)]"
+        aria-label="Servicios destacados"
+      >
+        <div class="marquee-wrap marquee-wrap--pause">
+          <div
+            class="marquee marquee-text custom-words text-[clamp(3rem,1.8rem+4vw,6.5rem)]"
+          >
+            <span class="marquee-text__item">Balayage</span>
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span class="marquee-text__item font-serif italic text-primary-ink"
+              >Baño de brillo</span
+            >
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span class="marquee-text__item">Lifting de pestañas</span>
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span class="marquee-text__item font-serif italic text-primary-ink"
+              >Gel</span
+            >
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span class="marquee-text__item">Laminado de cejas</span>
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span class="marquee-text__item" aria-hidden="true">Balayage</span>
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span
+              class="marquee-text__item font-serif italic text-primary-ink"
+              aria-hidden="true"
+              >Baño de brillo</span
+            >
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span class="marquee-text__item" aria-hidden="true"
+              >Lifting de pestañas</span
+            >
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span
+              class="marquee-text__item font-serif italic text-primary-ink"
+              aria-hidden="true"
+              >Gel</span
+            >
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+            <span class="marquee-text__item" aria-hidden="true"
+              >Laminado de cejas</span
+            >
+            <span class="marquee-text__item" aria-hidden="true"
+              ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+                /></svg
+            ></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM - four artists standing in blush arches: name, role, specialty chips, a booking link each. Edit: the head, each artist (cut-out photo, name, role, chips, link) -->
+      <section
+        id="bs-team"
+        class="relative bg-(--color-bg-soft) py-(--section-space)"
+        aria-labelledby="bs-team-title"
+      >
+        <div class="container">
+          <div
+            class="relative mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
+          >
+            <div class="grid gap-5">
+              <p class="eyebrow m-0" data-anim="fade-up">Equipo</p>
+              <h2
+                id="bs-team-title"
+                class="m-0 text-[clamp(2.5rem,1.5rem+2.8vw,4.25rem)] leading-[1.05] text-balance max-w-[14ch]"
+                data-anim="fade-up"
+                data-anim-delay="80"
+              >
+                Conoce a las cuatro profesionales que
+                <em>lideran el equipo.</em>
+              </h2>
+            </div>
+            <a
+              href="demo-beauty-salon-1-team.html"
+              class="btn btn-outline-dark justify-self-start"
+              data-anim="fade-up"
+              data-anim-delay="160"
+              >Conoce al equipo</a
+            >
+          </div>
+          <div
+            class="grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-8"
+          >
+            <article
+              class="grid content-start gap-5"
+              data-anim="fade-up"
+              data-anim-delay="0"
+            >
+              <figure class="custom-arch [--custom-arch-top:12%]">
+                <img
+                  src="assets/media/demos/beauty-salon-1/bs1-team-ava.webp"
+                  alt="Ava Monroe, directora creativa, con el cabello cobrizo recogido"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="grid gap-3">
+                <div class="grid gap-1">
+                  <h3
+                    class="m-0 text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight"
+                  >
+                    Ava Monroe
+                  </h3>
+                  <p class="m-0 text-soft">Directora creativa</p>
+                </div>
+                <ul
+                  class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                  role="list"
+                >
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Color
+                  </li>
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Balayage
+                  </li>
+                </ul>
+                <a
+                  href="demo-beauty-salon-1-contact.html"
+                  class="btn-link btn-link-arrow justify-self-start"
+                  >Reserva con Ava
+                  <i class="ph ph-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </article>
+            <article
+              class="grid content-start gap-5"
+              data-anim="fade-up"
+              data-anim-delay="80"
+            >
+              <figure class="custom-arch [--custom-arch-top:12%]">
+                <img
+                  src="assets/media/demos/beauty-salon-1/bs1-team-lily.webp"
+                  alt="Lily Carter, estilista avanzada, con un corte bob rubio"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="grid gap-3">
+                <div class="grid gap-1">
+                  <h3
+                    class="m-0 text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight"
+                  >
+                    Lily Carter
+                  </h3>
+                  <p class="m-0 text-soft">Estilista avanzada</p>
+                </div>
+                <ul
+                  class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                  role="list"
+                >
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Cortes
+                  </li>
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Cortes bob
+                  </li>
+                </ul>
+                <a
+                  href="demo-beauty-salon-1-contact.html"
+                  class="btn-link btn-link-arrow justify-self-start"
+                  >Reserva con Lily
+                  <i class="ph ph-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </article>
+            <article
+              class="grid content-start gap-5"
+              data-anim="fade-up"
+              data-anim-delay="160"
+            >
+              <figure class="custom-arch [--custom-arch-top:12%]">
+                <img
+                  src="assets/media/demos/beauty-salon-1/bs1-team-grace.webp"
+                  alt="Grace Walker, especialista en pestañas, con una cola alta"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="grid gap-3">
+                <div class="grid gap-1">
+                  <h3
+                    class="m-0 text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight"
+                  >
+                    Grace Walker
+                  </h3>
+                  <p class="m-0 text-soft">Especialista en pestañas</p>
+                </div>
+                <ul
+                  class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                  role="list"
+                >
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Lifting de pestañas
+                  </li>
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Extensiones
+                  </li>
+                </ul>
+                <a
+                  href="demo-beauty-salon-1-contact.html"
+                  class="btn-link btn-link-arrow justify-self-start"
+                  >Reserva con Grace
+                  <i class="ph ph-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </article>
+            <article
+              class="grid content-start gap-5"
+              data-anim="fade-up"
+              data-anim-delay="240"
+            >
+              <figure class="custom-arch [--custom-arch-top:12%]">
+                <img
+                  src="assets/media/demos/beauty-salon-1/bs1-team-zoe.webp"
+                  alt="Zoe Mitchell, manicurista, con cabello rubio largo y liso"
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="grid gap-3">
+                <div class="grid gap-1">
+                  <h3
+                    class="m-0 text-[clamp(1.375rem,1.2rem+0.6vw,1.75rem)] leading-tight"
+                  >
+                    Zoe Mitchell
+                  </h3>
+                  <p class="m-0 text-soft">Manicurista</p>
+                </div>
+                <ul
+                  class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+                  role="list"
+                >
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Gel
+                  </li>
+                  <li class="badge bg-(--custom-card) text-(--color-text)">
+                    Diseño de uñas
+                  </li>
+                </ul>
+                <a
+                  href="demo-beauty-salon-1-contact.html"
+                  class="btn-link btn-link-arrow justify-self-start"
+                  >Reserva con Zoe
+                  <i class="ph ph-arrow-right" aria-hidden="true"></i
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY - six recent looks in a mosaic, with the Instagram handle. Edit: the head, each photo (src, alt, span) -->
+      <!-- <section id="bs-gallery" class="relative py-(--section-space)" aria-labelledby="bs-gallery-title">
+                <div class="container">
+                    <div class="relative mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+                        <div class="grid gap-5">
+                            <p class="eyebrow m-0" data-anim="fade-up">Galería</p>
+                            <h2 id="bs-gallery-title" class="m-0 text-[clamp(2.5rem,1.5rem+2.8vw,4.25rem)] leading-[1.05] text-balance max-w-[14ch]" data-anim="fade-up" data-anim-delay="80">Inspiración para tu <em>próxima cita.</em></h2>
+                        </div>
+                        <a href="https://www.instagram.com/kalyria.ec" target="_blank" rel="noopener noreferrer" class="btn-link btn-link-arrow justify-self-start text-lg" data-anim="fade-up" data-anim-delay="160"><i class="ph ph-instagram-logo" aria-hidden="true"></i> @kalyria.ec</a>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 md:h-[clamp(40rem,28rem+26vw,54rem)] md:grid-cols-4 md:grid-rows-3 md:gap-5">
+                        <figure class="img-frame img-frame-rounded img-frame-zoom m-0 rounded-xl col-span-2 aspect-[4/3] md:row-span-2 md:aspect-auto" data-anim="fade-up" data-anim-delay="0"><img src="assets/media/demos/beauty-salon-1/bs1-look-wand.webp" alt="Una estilista riza cabello castaño largo mientras su clienta sonríe en el espejo" width="965" height="965" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_45%]"></figure>
+                        <figure class="img-frame img-frame-rounded img-frame-zoom m-0 rounded-xl aspect-[3/4] md:row-span-2 md:aspect-auto" data-anim="fade-up" data-anim-delay="60"><img src="assets/media/demos/beauty-salon-1/bs1-work-mens-cut.webp" alt="Corte masculino con tijera junto a la ventana" width="965" height="965" loading="lazy" decoding="async" class="h-full w-full object-cover object-[30%_50%]"></figure>
+                        <figure class="img-frame img-frame-rounded img-frame-zoom m-0 rounded-xl aspect-[3/4] md:aspect-auto" data-anim="fade-up" data-anim-delay="120"><img src="assets/media/demos/beauty-salon-1/bs1-wash-basins.webp" alt="Toallas tibias y dobladas sobre los lavacabezas" width="965" height="965" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_50%]"></figure>
+                        <figure class="img-frame img-frame-rounded img-frame-zoom m-0 rounded-xl aspect-square md:aspect-auto" data-anim="fade-up" data-anim-delay="180"><img src="assets/media/demos/beauty-salon-1/bs1-gloss-bottles.webp" alt="Frascos de brillo, aceite y sérum sobre una encimera de mármol" width="965" height="965" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_60%]"></figure>
+                        <figure class="img-frame img-frame-rounded img-frame-zoom m-0 rounded-xl aspect-square md:col-span-2 md:aspect-auto" data-anim="fade-up" data-anim-delay="240"><img src="assets/media/demos/beauty-salon-1/bs1-salon-floor.webp" alt="Sillas de terciopelo rosa frente a espejos redondos con marcos dorados" width="965" height="965" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_55%]"></figure>
+                        <figure class="img-frame img-frame-rounded img-frame-zoom m-0 rounded-xl col-span-2 aspect-[2/1] md:aspect-auto" data-anim="fade-up" data-anim-delay="300"><img src="assets/media/demos/beauty-salon-1/bs1-nails-table.webp" alt="Manicurista trabajando con esmaltes rosa, nude y borgoña sobre la mesa" width="965" height="965" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_60%]"></figure>
+                    </div>
+                </div>
+            </section> -->
+
+      <!-- Beauty Salon gift panel - included by the Home and Prices; the section keeps its own Edit: line below -->
+      <!-- GIFT - the primary panel: the gift card, drawn in CSS, and the first-visit offer. Edit: the head, the line, the card (amount), the offer and its small print -->
+      <!-- <section id="bs-gift" class="relative pb-(--section-space)" aria-labelledby="bs-gift-title">
+                <div class="container">
+                    <div class="section-primary relative isolate grid gap-12 overflow-clip rounded-[var(--radius-2xl)] bg-(--color-primary) px-6 py-12 sm:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:p-18">
+                        <span class="custom-giant absolute -right-[0.04em] -bottom-[0.18em] -z-1 text-[clamp(7rem,3rem+12vw,16rem)] [--custom-giant-ink:color-mix(in_srgb,var(--color-on-primary)_7%,transparent)]" aria-hidden="true">regalo</span>
+                        <div class="grid content-start gap-6">
+                            <p class="eyebrow m-0 text-(--color-on-primary) opacity-80" data-anim="fade-up">Tarjetas de regalo</p>
+                            <h2 id="bs-gift-title" class="m-0 text-[clamp(2.5rem,1.5rem+2.8vw,4.25rem)] leading-[1.05] text-balance max-w-[12ch] text-(--color-on-primary)" data-anim="fade-up" data-anim-delay="80">Regala un momento de <em>bienestar.</em></h2>
+                            <p class="m-0 max-w-[26rem] text-lg leading-relaxed text-(--color-on-primary) opacity-85" data-anim="fade-up" data-anim-delay="160">Desde $50 para cualquier servicio. Consulta las opciones de entrega con el estudio.</p>
+                            <div class="flex flex-wrap gap-3" data-anim="fade-up" data-anim-delay="240">
+                                <a href="demo-beauty-salon-1-gift-cards.html" class="btn btn-dark btn-lg">Comprar una tarjeta de regalo</a>
+                            </div>
+                            <div class="mt-4 grid max-w-[30rem] grid-cols-[auto_minmax(0,1fr)] items-center gap-5 border-t border-(--color-on-primary)/25 pt-7 text-(--color-on-primary)" data-anim="fade-up" data-anim-delay="300">
+                                <span class="font-heading text-[clamp(3rem,2.4rem+1.6vw,4rem)] leading-none lining-nums">15%</span>
+                                <span class="grid gap-1"><span class="text-lg font-semibold">¿Es tu primera visita? 15 % de descuento en color.</span><span class="text-[0.9375rem] opacity-80">Con cualquier profesional. Prueba de sensibilidad 48 horas antes.</span></span>
+                            </div>
+                        </div>
+                        <div class="relative grid place-items-center py-6 lg:py-10" data-anim="fade-up" data-anim-delay="200">
+                            <div class="custom-gift-card w-full max-w-[26rem]" role="img" aria-label="Tarjeta de regalo de KALYRIA Beauty Studio por $100">
+                                <span class="flex items-start justify-between gap-4"><span class="font-heading text-[1.625rem] leading-none">KALYRIA Beauty Studio</span><svg class="custom-spark size-6" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z" />
+                                    </svg></span>
+                                <span class="mt-auto grid gap-1"><span class="text-[0.8125rem] font-semibold uppercase tracking-[0.14em] opacity-70">Tarjeta de regalo</span><span class="font-heading text-[clamp(3rem,2.4rem+2vw,4.25rem)] leading-none lining-nums">$100</span></span>
+                                <span class="flex justify-between text-[0.8125rem] opacity-70"><span>KALYRIA Beauty Studio</span><span class="tabular-nums">No. 0216</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section> -->
+
+      <!-- Beauty Salon reviews - included by the Home and About; the section keeps its own Edit: line below -->
+      <!-- REVIEWS - the rating on the wine ink, three quotes beside it. Edit: the rating, the count, each quote (text, name, service, initials) -->
+      <section
+        id="bs-reviews"
+        class="section-dark relative bg-(--color-secondary) py-(--section-space)"
+        aria-labelledby="bs-reviews-title"
+      >
+        <div class="container grid gap-12 lg:gap-16">
+          <div
+            class="grid gap-x-10 gap-y-5 md:grid-cols-[auto_minmax(0,1fr)] md:items-end"
+          >
+            <div class="grid gap-5">
+              <p class="eyebrow m-0" data-anim="fade-up">
+                Opiniones de referencia
+              </p>
+              <h2
+                id="bs-reviews-title"
+                class="m-0 flex items-end gap-3 font-heading text-[clamp(5rem,3.5rem+5vw,8.5rem)] leading-[0.85] text-white lining-nums"
+                data-anim="fade-up"
+                data-anim-delay="80"
+              >
+                4.9<span class="sr-only"> de 5</span>
+              </h2>
+            </div>
+            <p
+              class="m-0 max-w-[22rem] pb-2 text-lg text-white/72"
+              data-anim="fade-up"
+              data-anim-delay="160"
+            >
+              Basado en
+              <span class="font-semibold text-white tabular-nums">1,840</span>
+              opiniones de septiembre de 2026.
+            </p>
+          </div>
+          <div class="grid gap-5 md:grid-cols-3">
+            <figure
+              class="custom-review"
+              data-anim="fade-up"
+              data-anim-delay="0"
+            >
+              <blockquote class="m-0 grid gap-5">
+                <span
+                  class="flex gap-0.5 text-(--custom-primary-lit)"
+                  aria-label="5 de 5 estrellas"
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                ></span>
+                <p
+                  class="m-0 font-heading text-[clamp(1.1875rem,1.05rem+0.4vw,1.375rem)] leading-[1.45] text-white"
+                >
+                  «Ava me escuchó diez minutos antes de tocar mi cabello. El
+                  balayage creció tan bien que pasaron cuatro meses entre
+                  citas».
+                </p>
+              </blockquote>
+              <figcaption class="flex items-center gap-3.5">
+                <span class="custom-initials" aria-hidden="true">MR</span>
+                <span class="grid"
+                  ><span class="font-semibold text-white">Megan R.</span
+                  ><span class="text-[0.9375rem] text-white/60"
+                    >Balayage con Ava</span
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure
+              class="custom-review"
+              data-anim="fade-up"
+              data-anim-delay="80"
+            >
+              <blockquote class="m-0 grid gap-5">
+                <span
+                  class="flex gap-0.5 text-(--custom-primary-lit)"
+                  aria-label="5 de 5 estrellas"
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                ></span>
+                <p
+                  class="m-0 font-heading text-[clamp(1.1875rem,1.05rem+0.4vw,1.375rem)] leading-[1.45] text-white"
+                >
+                  «A las siete semanas mi lifting todavía se ve bien. Grace me
+                  explicó cada paso y se aseguró de que estuviera cómoda».
+                </p>
+              </blockquote>
+              <figcaption class="flex items-center gap-3.5">
+                <span class="custom-initials" aria-hidden="true">JT</span>
+                <span class="grid"
+                  ><span class="font-semibold text-white">Jenna T.</span
+                  ><span class="text-[0.9375rem] text-white/60"
+                    >Lifting de pestañas con Grace</span
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure
+              class="custom-review"
+              data-anim="fade-up"
+              data-anim-delay="160"
+            >
+              <blockquote class="m-0 grid gap-5">
+                <span
+                  class="flex gap-0.5 text-(--custom-primary-lit)"
+                  aria-label="5 de 5 estrellas"
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                  ><i class="ph-fill ph-star" aria-hidden="true"></i
+                ></span>
+                <p
+                  class="m-0 font-heading text-[clamp(1.1875rem,1.05rem+0.4vw,1.375rem)] leading-[1.45] text-white"
+                >
+                  «Me cortaron los rizos en seco para respetar su caída natural.
+                  Reservé las próximas tres citas al terminar».
+                </p>
+              </blockquote>
+              <figcaption class="flex items-center gap-3.5">
+                <span class="custom-initials" aria-hidden="true">OK</span>
+                <span class="grid"
+                  ><span class="font-semibold text-white">Olivia K.</span
+                  ><span class="text-[0.9375rem] text-white/60"
+                    >Corte para mujer con Lily</span
+                  ></span
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contacto"
+        class="relative py-(--section-space)"
+        aria-labelledby="bs-ct-book-title"
+      >
+        <div
+          class="container grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10"
+        >
+          <div class="custom-card" data-anim="fade-up">
+            <h2
+              id="bs-ct-book-title"
+              class="m-0 text-[clamp(2rem,1.5rem+1.6vw,3rem)] leading-[1.08]"
+            >
+              Solicita <em>tu cita.</em>
+            </h2>
+            <p class="mt-3 mb-8 text-soft">
+              Cuéntanos qué servicio te interesa y cuándo quieres venir.
+              Coordinaremos contigo por WhatsApp.
+            </p>
+            <form
+              id="kalyria-booking"
+              data-whatsapp-url="https://wa.me/593993377505"
+              lang="es"
+              class="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2"
+            >
+              <div class="form-group">
+                <label class="form-label" for="bs-ct-service"
+                  >Servicio <span class="required">*</span></label
+                >
+                <select
+                  id="bs-ct-service"
+                  name="service"
+                  class="form-select"
+                  required
+                >
+                  <option value="">Elige un servicio</option>
+                  <optgroup label="Cabello">
+                    <option>Corte y secado para mujer</option>
+                    <option>Corte para hombre</option>
+                    <option>Corte para cabello rizado</option>
+                    <option>Secado y peinado</option>
+                  </optgroup>
+                  <optgroup label="Color">
+                    <option>Balayage</option>
+                    <option>Retoque de raíz</option>
+                    <option>Baño de brillo</option>
+                    <option>Consulta de color</option>
+                  </optgroup>
+                  <optgroup label="Uñas">
+                    <option>Manicura en gel</option>
+                    <option>Pedicura spa</option>
+                  </optgroup>
+                  <optgroup label="Cejas y pestañas">
+                    <option>Perfilado y tinte de cejas</option>
+                    <option>Lifting de pestañas</option>
+                    <option>Extensiones clásicas de pestañas</option>
+                  </optgroup>
+                  <option>Todavía no lo sé</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bs-ct-date"
+                  >Fecha preferida <span class="required">*</span></label
+                >
+                <input
+                  id="bs-ct-date"
+                  name="date"
+                  type="date"
+                  class="form-input"
+                  required
+                />
+              </div>
+              <fieldset class="m-0 min-w-0 border-0 p-0">
+                <legend class="form-label">Horario</legend>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="option-pill"
+                    ><input
+                      type="radio"
+                      name="time"
+                      value="Mañana"
+                      checked
+                    /><span>Mañana</span></label
+                  >
+                  <label class="option-pill"
+                    ><input type="radio" name="time" value="Tarde" /><span
+                      >Tarde</span
+                    ></label
+                  >
+                  <label class="option-pill"
+                    ><input type="radio" name="time" value="Noche" /><span
+                      >Noche</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <div class="form-group">
+                <label class="form-label" for="bs-ct-name"
+                  >Nombre completo <span class="required">*</span></label
+                >
+                <input
+                  id="bs-ct-name"
+                  name="name"
+                  type="text"
+                  class="form-input"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="80"
+                  required
+                />
+              </div>
+              <div class="form-group col-span-full">
+                <label class="form-label" for="bs-ct-notes"
+                  >¿Qué te gustaría contarnos?
+                  <span class="ml-1.5 font-normal text-muted"
+                    >Opcional</span
+                  ></label
+                >
+                <textarea
+                  id="bs-ct-notes"
+                  name="notes"
+                  class="form-textarea"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Cuéntanos qué cambio tienes en mente."
+                ></textarea>
+              </div>
+              <div
+                class="col-span-full mt-2 flex flex-wrap items-center gap-x-6 gap-y-4"
+              >
+                <button type="submit" class="btn btn-primary btn-lg">
+                  Agendar cita
+                </button>
+              </div>
+            </form>
+            <noscript
+              ><p class="mt-4">
+                <a href="https://wa.me/593993377505">Escríbenos por WhatsApp</a>
+              </p></noscript
+            >
+          </div>
+          <aside
+            class="section-dark relative isolate grid gap-8 overflow-clip rounded-2xl bg-(--color-secondary) p-[clamp(1.5rem,1rem+2.5vw,3rem)] lg:sticky lg:top-[calc(var(--header-h)+2rem)]"
+            aria-label="Antes de reservar"
+            data-anim="fade-up"
+            data-anim-delay="120"
+          >
+            <span
+              class="custom-ornament custom-ornament--on-dark -right-[12%] -bottom-[10%] rotate-[150deg] [--custom-ornament-w:14rem]"
+              aria-hidden="true"
+            ></span>
+            <div class="grid gap-4">
+              <h3 class="m-0 text-[1.75rem] leading-tight text-white">
+                Ven a <em>conocernos</em>
+              </h3>
+            </div>
+            <address
+              class="m-0 text-lg not-italic leading-relaxed text-soft"
+              data-anim="fade-up"
+              data-anim-delay="140"
+            >
+              <a
+                href="https://maps.app.goo.gl/m8TmWhacGJLQ8Nw78"
+                title="Abrir en Google Maps"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pallares y Alfonso Perrier, La Vicentina, Quito 170408</a
+              >
+            </address>
+            <div class="grid gap-2 border-t border-white/15 pt-6">
+              <a
+                href="https://wa.me/593993377505"
+                class="font-heading text-[1.75rem] leading-tight text-white no-underline tabular-nums hover:text-(--custom-primary-lit)"
+                >+593 99 337 7505</a
+              >
+              <a
+                href="https://wa.me/593993377505"
+                class="text-white/75 hover:text-white"
+                >WhatsApp</a
+              >
+            </div>
+            <dl
+              class="m-0 grid gap-0 border-t border-white/15 pt-4 text-white/75"
+            >
+              <div class="flex justify-between gap-4 py-2">
+                <dt>Lunes a viernes</dt>
+                <dd class="m-0 tabular-nums text-white">09:00–18:00</dd>
+              </div>
+              <div class="flex justify-between gap-4 py-2">
+                <dt>Sábado</dt>
+                <dd class="m-0 tabular-nums text-white">09:00–18:00</dd>
+              </div>
+              <div class="flex justify-between gap-4 py-2">
+                <dt>Domingo</dt>
+                <dd class="m-0 text-white">Cerrado</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Beauty Salon visit - included by the Home and Contact; the section keeps its own Edit: line below -->
+      <!-- VISIT - the salon front, the hours, the address, the booking actions and four salon facts. Edit: the photo, the title, the address, the hours, the parking line, the actions, the facts -->
+      <!-- <section
+        id="bs-visit"
+        class="relative py-(--section-space)"
+        aria-labelledby="bs-visit-title"
+      >
+        <div
+          class="container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20"
+        >
+          <figure class="relative m-0" data-anim="fade-up">
+            <span
+              class="img-frame img-frame-rounded block aspect-[4/5] custom-arch-photo"
+              ><img
+                src="assets/media/demos/beauty-salon-1/bs1-shopfront.webp"
+                alt="Fachada de referencia con una puerta borgoña y un olivo en maceta"
+                width="965"
+                height="965"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+            /></span>
+          </figure>
+          <div class="relative grid content-start gap-6">
+            <svg
+              class="custom-line-art absolute -top-6 right-0 hidden h-auto w-[clamp(9rem,6rem+6vw,13rem)] rotate-[-8deg] md:block"
+              viewBox="0 0 220 70"
+              fill="none"
+              aria-hidden="true"
+              data-anim
+              data-anim-delay="300"
+            >
+              <path
+                pathLength="1"
+                d="M8 16c40-6 160-6 204 0 4 1 4 10 0 11-44 6-164 6-204 0-4-1-4-10 0-11Z"
+              />
+              <path
+                pathLength="1"
+                d="M20 27v34M32 28v34M44 28v34M56 28v34M68 29v34M80 29v34M92 29v34M104 29v34M116 29v34M128 29v34M140 29v34M152 28v34M164 28v34M176 28v34M188 28v34M200 27v34"
+              />
+            </svg>
+            <p class="eyebrow m-0" data-anim="fade-up">Visítanos</p>
+            <h2
+              id="bs-visit-title"
+              class="m-0 text-[clamp(2.5rem,1.5rem+2.8vw,4.25rem)] leading-[1.05] text-balance max-w-[12ch]"
+              data-anim="fade-up"
+              data-anim-delay="80"
+            >
+              Ven a <em>conocernos.</em>
+            </h2>
+            <address
+              class="m-0 text-lg not-italic leading-relaxed text-soft"
+              data-anim="fade-up"
+              data-anim-delay="140"
+            >
+              <a
+                href="https://maps.app.goo.gl/m8TmWhacGJLQ8Nw78"
+                title="Abrir en Google Maps"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pallares y Alfonso Perrier, La Vicentina, Quito 170408</a
+              >
+            </address>
+            <dl
+              class="m-0 grid max-w-[26rem] gap-0"
+              data-anim="fade-up"
+              data-anim-delay="200"
+            >
+              <div
+                class="flex justify-between gap-4 border-b border-(--color-border) py-3.5"
+              >
+                <dt class="font-semibold">Lunes a viernes</dt>
+                <dd class="m-0 tabular-nums text-soft">09:00–18:00</dd>
+              </div>
+              <div
+                class="flex justify-between gap-4 border-b border-(--color-border) py-3.5"
+              >
+                <dt class="font-semibold">Sábado</dt>
+                <dd class="m-0 tabular-nums text-soft">09:00–18:00</dd>
+              </div>
+              <div class="flex justify-between gap-4 py-3.5">
+                <dt class="font-semibold">Domingo</dt>
+                <dd class="m-0 text-soft">Cerrado</dd>
+              </div>
+            </dl>
+            <div
+              class="mt-2 flex flex-wrap gap-3 max-sm:grid max-sm:grid-cols-1"
+              data-anim="fade-up"
+              data-anim-delay="260"
+            >
+              <a
+                href="demo-beauty-salon-1-contact.html"
+                class="btn btn-primary btn-lg justify-center"
+                >Contáctame</a
+              >
+              <a
+                href="https://wa.me/593993377505"
+                class="btn btn-outline-dark btn-lg justify-center"
+                ><i class="ph ph-phone" aria-hidden="true"></i> +593 99 337
+                7505</a
+              >
+            </div>
+            <ul
+              class="m-0 mt-4 grid max-w-[30rem] list-none grid-cols-2 gap-x-6 gap-y-3 border-t border-(--color-border) p-0 pt-6 text-soft"
+              role="list"
+              data-anim="fade-up"
+              data-anim-delay="320"
+            >
+              <li>
+                <span class="font-semibold text-(--color-text)"
+                  >La Vicentina</span
+                >
+                Quito
+              </li>
+              <li>
+                <span class="font-semibold text-(--color-text)"
+                  >09:00–18:00</span
+                >
+                de lunes a sábado
+              </li>
+              <li>
+                <span class="font-semibold text-(--color-text)"
+                  >Tres niveles</span
+                >
+                de precios
+              </li>
+              <li>
+                <span class="font-semibold text-(--color-text)"
+                  >Reservas por WhatsApp</span
+                >para coordinar tu cita
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section> -->
+    </main>
+
+    <!-- Beauty Salon footer - the template footer-marquee on the wine ink: a primary band with the booking line in the serif, then the salon, hours, visit and links, the legal row. Edit: the band line, the blurb, the hours, the address, the columns, the legal links -->
+    <footer class="site-footer site-footer--dark footer-marquee custom-footer">
+      <!-- Booking band -->
+      <a
+        href="demo-beauty-salon-1-contact.html"
+        class="footer-marquee-band custom-footer-band marquee-wrap marquee-wrap--pause block no-underline"
+        aria-label="Reserva tu cita en KALYRIA Beauty Studio"
+      >
+        <span
+          class="marquee marquee-text footer-marquee-track text-[clamp(2.25rem,1.4rem+3.2vw,4.5rem)]"
+          aria-hidden="true"
+        >
+          <span class="marquee-text__item">Reserva tu cita</span>
+          <span class="marquee-text__item"
+            ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+              /></svg
+          ></span>
+          <span class="marquee-text__item">KALYRIA Beauty Studio</span>
+          <span class="marquee-text__item"
+            ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+              /></svg
+          ></span>
+          <span class="marquee-text__item">Reserva tu cita</span>
+          <span class="marquee-text__item"
+            ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+              /></svg
+          ></span>
+          <span class="marquee-text__item">KALYRIA Beauty Studio</span>
+          <span class="marquee-text__item"
+            ><svg class="custom-spark" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"
+              /></svg
+          ></span>
+        </span>
+      </a>
+
+      <div class="footer-main">
+        <div class="container">
+          <div
+            class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_0.8fr]"
+          >
+            <!-- Salon -->
+            <div class="footer-marquee-brand" data-anim="fade-up">
+              <a href="index.html" class="brand block text-white">
+                <img
+                  class="brand-logo brand-logo--original kalyria-logo"
+                  src="assets/media/logo/kalyria-horizontal.png"
+                  alt="KALYRIA Beauty Studio"
+                  width="540"
+                  height="239"
+                />
+              </a>
+              <p class="mt-6 mb-0 max-w-[19rem] leading-relaxed">
+                Cabello, color, uñas, cejas y pestañas en KALYRIA Beauty Studio,
+                La Vicentina, Quito.
+              </p>
+              <ul class="footer-marquee-social" role="list">
+                <li>
+                  <a
+                    href="https://www.instagram.com/kalyria.ec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Instagram</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/kalyria.ec/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Facebook</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Hours -->
+            <div data-anim="fade-up" data-anim-delay="80">
+              <span class="footer-eyebrow">Horarios</span>
+              <ul
+                class="m-0 grid max-w-[16rem] list-none gap-2.5 p-0"
+                role="list"
+              >
+                <li
+                  class="flex justify-between gap-4 border-b border-dotted border-(--footer-rule) pb-2.5"
+                >
+                  <span>Lun–vie</span
+                  ><span class="tabular-nums text-(--footer-title)"
+                    >09:00–18:00</span
+                  >
+                </li>
+                <li
+                  class="flex justify-between gap-4 border-b border-dotted border-(--footer-rule) pb-2.5"
+                >
+                  <span>Sábado</span
+                  ><span class="tabular-nums text-(--footer-title)"
+                    >09:00–18:00</span
+                  >
+                </li>
+                <li class="flex justify-between gap-4 pb-2.5">
+                  <span>Domingo</span
+                  ><span class="text-(--footer-title)">Cerrado</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Visit -->
+            <div data-anim="fade-up" data-anim-delay="160">
+              <span class="footer-eyebrow">Visítanos</span>
+              <div class="footer-detail mb-6">
+                <strong>KALYRIA Beauty Studio</strong>
+                <a
+                  href="https://maps.app.goo.gl/m8TmWhacGJLQ8Nw78"
+                  title="Abrir en Google Maps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Pallares y Alfonso Perrier, La Vicentina, Quito 170408</a
+                >
+              </div>
+              <div class="footer-detail">
+                <a
+                  href="https://wa.me/593993377505"
+                  class="footer-underline-link tabular-nums"
+                  >+593 99 337 7505</a
+                ><br />
+                <a
+                  href="https://wa.me/593993377505"
+                  class="footer-underline-link"
+                  >WhatsApp</a
+                >
+              </div>
+            </div>
+
+            <!-- Links -->
+            <div data-anim="fade-up" data-anim-delay="240">
+              <span class="footer-eyebrow">Estudio</span>
+              <ul class="footer-links footer-links--slide">
+                <li>
+                  <a href="demo-beauty-salon-1-services.html">Servicios</a>
+                </li>
+                <li><a href="demo-beauty-salon-1-prices.html">Precios</a></li>
+                <li><a href="demo-beauty-salon-1-team.html">Equipo</a></li>
+                <li>
+                  <a href="demo-beauty-salon-1-gift-cards.html"
+                    >Tarjetas de regalo</a
+                  >
+                </li>
+                <li><a href="demo-beauty-salon-1-contact.html">Contacto</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span
+            >© 2026 KALYRIA Beauty Studio.
+            <span lang="es">Todos los derechos reservados.</span></span
+          >
+          <ul class="footer-nav" role="list">
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Términos</a></li>
+            <li>
+              <a href="demo-beauty-salon-1-prices.html#bs-pr-policies"
+                >Política de reservas</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button
+      data-back-top
+      aria-label="Volver arriba"
+      class="back-to-top fixed bottom-8 right-8 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer border-0 text-white bg-primary shadow-token-lg z-sticky"
+    >
+      <i class="ph ph-arrow-up"></i>
+    </button>
+    <script defer src="assets/js/demos/demo-beauty-salon-1.js"></script>
+    <a
+      class="kalyria-whatsapp"
+      href="https://wa.me/593993377505"
+      data-whatsapp="flotante"
+      aria-label="Escríbenos por WhatsApp"
+      target="_blank"
+    >
+      <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+    </a>
+    <script defer src="assets/js/kalyria.js"></script>
+  </body>
+</html>

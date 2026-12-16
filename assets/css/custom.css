@@ -1,0 +1,73 @@
+/* Brand adaptations for the original Beauty Salon template. */
+.header-split .kalyria-logo {
+  width: clamp(7rem, 11.5vw, 10rem);
+  height: auto;
+}
+
+.custom-footer .kalyria-logo {
+  width: min(100%, 10rem);
+  height: auto;
+}
+
+@media (min-width: 64rem) {
+  html[data-demo="beauty-salon-1"] .header-split .navbar-inner .nav-actions .nav-social {
+    display: flex;
+  }
+  html[data-demo="beauty-salon-1"] .header-split .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(4.75rem, max-content)) auto repeat(2, minmax(4.75rem, max-content));
+    justify-items: center;
+    align-items: center;
+    gap: clamp(.15rem, .65vw, .6rem);
+  }
+  .header-split .nav-links .nav-brand-slot {
+    margin-inline: clamp(.3rem, 1vw, .8rem);
+  }
+}
+
+.kalyria-mobile-social {
+  display: flex;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kalyria-whatsapp {
+  position: fixed;
+  right: max(2rem, env(safe-area-inset-right));
+  bottom: calc(max(2rem, env(safe-area-inset-bottom)) + 3.4rem);
+  z-index: 40;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #137343;
+  color: #fff;
+  font-size: 1.65rem;
+  text-decoration: none;
+  box-shadow: 0 .3rem .9rem #17110d38;
+}
+.kalyria-whatsapp:hover, .kalyria-whatsapp:focus-visible {
+  background: #0d5431;
+  color: #fff;
+}
+
+/* Keep both floating actions on the same edge and clear of each other. */
+[data-back-top] {
+  right: max(2rem, env(safe-area-inset-right));
+  bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+.header-transparent .kalyria-logo {
+  filter: drop-shadow(0 0 1px #fff8);
+}
+
+.custom-footer .kalyria-logo {
+  filter: drop-shadow(0 0 1px #fffc) drop-shadow(0 0 1px #fff7);
+}
+
+html[data-demo="beauty-salon-1"] {
+  --color-on-primary: #232322;
+}
